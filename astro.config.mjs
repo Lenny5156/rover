@@ -1,9 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// GitHub Pages: https://lenny5156.github.io/rover/
+// Custom domain on GitHub Pages (CNAME in public/)
 export default defineConfig({
-  site: 'https://lenny5156.github.io',
-  base: '/rover',
+  site: 'https://rover.kuonolf.ch',
+  base: '/',
   trailingSlash: 'always',
 });

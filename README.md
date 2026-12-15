@@ -14,7 +14,7 @@ Präsentationsseite für ein zweiwöchiges Orient-Express-Event. Lokal läuft al
 docker compose up -d --build dev
 ```
 
-Danach: [http://localhost:4321/rover/](http://localhost:4321/rover/)
+Danach: [http://localhost:4321/](http://localhost:4321/)
 
 Der Dev-Container lädt Source-Änderungen per Hot Reload nach. Bei Dependency-/Dockerfile-Änderungen neu bauen mit dem gleichen Befehl. Optional gibt es auch `.devcontainer/` für Cursor/VS Code.
 
@@ -56,6 +56,8 @@ Die Seite hat drei Zustände (im Browser anhand Datum + Zeitzone):
 
 ## GitHub Pages
 
-1. Repo-Settings → **Pages** → Source: **GitHub Actions**
+1. Repo-Settings → **Pages** → Source: **GitHub Actions** (nicht „Deploy from a branch“ — sonst startet ein Jekyll-Build und schlägt fehl)
 2. Push auf `main` startet `.github/workflows/deploy.yml`
-3. Seite: `https://lenny5156.github.io/rover/`
+3. Seite: [https://rover.kuonolf.ch/](https://rover.kuonolf.ch/) (Fallback: `https://lenny5156.github.io/rover/` nur wenn `base` wieder `/rover` ist)
+
+Custom Domain: `public/CNAME` enthält `rover.kuonolf.ch` und wird mit dem Astro-Build nach `dist/` kopiert.
