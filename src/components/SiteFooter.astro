@@ -1,0 +1,58 @@
+---
+import { event, organizer } from '../data/config';
+---
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p class="ornament">✦ ✦ ✦</p>
+    <p class="footer__brand">{event.name}</p>
+    <p class="footer__note">
+      {event.company} · {event.location} · Organisiert von {organizer.name}
+    </p>
+    <p class="footer__small">{event.class}</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: var(--space-6) var(--space-5);
+    background:
+      radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--brass) 18%, transparent), transparent 55%),
+      linear-gradient(180deg, color-mix(in srgb, var(--navy-deep) 92%, black), #070b14);
+    color: var(--cream);
+    border-top: 2px solid var(--brass);
+  }
+
+  .footer__inner {
+    text-align: center;
+    display: grid;
+    gap: 0.75rem;
+    justify-items: center;
+  }
+
+  .footer__brand {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+    background: linear-gradient(180deg, #fff6d0, var(--brass));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .footer__note {
+    max-width: 42ch;
+    color: color-mix(in srgb, var(--cream) 75%, transparent);
+  }
+
+  .footer__small {
+    font-family: var(--font-ornate);
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--brass-soft);
+  }
+
+  .footer :global(.ornament) {
+    color: var(--brass);
+  }
+</style>

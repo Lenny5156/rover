@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TrainRail from '../components/TrainRail.astro';
+import Hero from '../components/Hero.astro';
+import Program from '../components/Program.astro';
+import Infos from '../components/Infos.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { event } from '../data/config';
+---
+
+<BaseLayout title={`${event.name} · Event`} description={`${event.name}: ${event.tagline} ${event.dates}.`}>
+  <TrainRail />
+  <Hero />
+  <main>
+    <Program />
+    <Infos />
+  </main>
+  <SiteFooter />
+</BaseLayout>

@@ -1,0 +1,23 @@
+{
+  "name": "Rover Orient Express",
+  "dockerComposeFile": ["../compose.yaml"],
+  "service": "dev",
+  "workspaceFolder": "/app",
+  "shutdownAction": "stopCompose",
+  "forwardPorts": [4321],
+  "portsAttributes": {
+    "4321": {
+      "label": "Astro Dev",
+      "onAutoForward": "notify"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "editor.formatOnSave": true
+      },
+      "extensions": ["astro-build.astro-vscode"]
+    }
+  },
+  "postStartCommand": "if [ ! -d node_modules/astro ]; then npm ci; fi"
+}

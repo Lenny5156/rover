@@ -1,0 +1,249 @@
+# ============================================================
+# Orient Express — Event-Konfiguration
+# Hier alles Wichtige bearbeiten. Danach neu bauen/dev neu laden.
+# ============================================================
+
+event:
+  name: Orient Express
+  tagline: Fünfzehn Haltestellen. Eine Reise von Schönried nach Istanbul.
+  location: Schönried
+  route: Schönried · Strasbourg · Karlsruhe · Pforzheim · Stuttgart · München · Salzburg · Wien · Győr · Budapest · Belgrad · Niš · Sofia · Edirne · Istanbul
+  company: Pfadi Kuonolf Railways
+  class: 1st Class · Salon & Schlafwagen
+  ticket_line: 1st Class · Schlafwagen · Schönried → Istanbul
+
+organizer:
+  name: Roverstufenleitung Pfadi Kuonolf
+  email: gromit@kuonolf.ch
+  website: "https://kuonolf.ch"
+
+# Darstellung / Verhalten
+display:
+  # Zeitzone für Event-Phase und „heutigen Tag“
+  timezone: Europe/Zurich
+
+# Texte für die drei Zustände: before | during | after
+phases:
+  before:
+    eyebrow: Bald Abfahrt
+    ornament: Grand Voyage
+    title: Fünfzehn Tage. Eine legendäre Route.
+    lead: Noch vor dem Start — hier die wichtigsten Fakten zur Reise.
+    cta_primary: Route ansehen
+    cta_secondary: Infos
+    facts:
+      - label: Zeitraum
+        value: 20. Dezember - 03. Januar 2027
+      - label: Route
+        value: Schönried → Istanbul
+      - label: Haltestellen
+        value: 15 Tage · 15 Stationen
+      - label: Klasse
+        value: 1st Class · Schlafwagen
+  during:
+    eyebrow: Heute an Bord
+    ornament: Jour de Route
+    cta_primary: Zum Tagesprogramm
+    cta_secondary: Infos
+  after:
+    eyebrow: Voyage terminé
+    ornament: Arrivée
+    title: Merci — und auf Wiedersehen
+    lead: Die Reise ist zu Ende. Alle Haltestellen bleiben hier als Erinnerung an Bord.
+    cta_primary: Alle Tage ansehen
+    cta_secondary: Infos
+
+
+# Eine Station = ein Tag. Datum als YYYY-MM-DD.
+stations:
+  - date: 2026-12-20
+    city: Schönried
+    country: Schweiz
+    station: Schönried
+    short: SCH
+    theme: Abfahrt
+    entries:
+      - time: "16:00"
+        title: Start
+        detail: Abfahrt nach Strasbourg
+      - time: "19:00"
+        title: Abendessen im Speisewagen
+        detail: Gebratene Nudeln
+
+  - date: 2026-12-21
+    city: Strasbourg
+    country: Frankreich
+    station: Gare de Strasbourg
+    short: SXB
+    theme: Grenzlicht
+    entries:
+      - time: "TBD"
+        title: Abendessen im Speisewagen
+        detail: Inhalt folgt
+      - time: "TBD"
+        title: Casino im Salon
+        detail: Lasset den Rubel rollen!
+
+  - date: 2026-12-22
+    city: Karlsruhe
+    country: Deutschland
+    station: Hauptbahnhof
+    short: KA
+    theme: Rheintal
+    entries:
+      - time: "TBD"
+        title: Abendessen im Speisewagen
+        detail: Inhalt folgt
+      - time: "TBD"
+        title: Tichu Turnier
+        detail: Möge das beste Team gewinnen!
+
+  - date: 2026-12-23
+    city: Pforzheim
+    country: Deutschland
+    station: Hauptbahnhof
+    short: PF
+    theme: Goldstadt
+    entries:
+      - time: "TBD"
+        title: Abendessen im Speisewagen
+        detail: Älplermakaronen
+      - time: "TBD"
+        title: EnergiePunkt
+        detail: Die Reisenden stellen sich vor
+
+  - date: 2026-12-24
+    city: Stuttgart
+    country: Deutschland
+    station: Hauptbahnhof
+    short: STR
+    theme: Werkstatt
+    entries:
+      - time: "TBD"
+        title: Abendessen im Speisewagen
+        detail: Self Made Ravioli
+
+  - date: 2026-12-25
+    city: München
+    country: Deutschland
+    station: Hauptbahnhof
+    short: MUC
+    theme: Alpenblick
+    entries:
+      - time: "TBD"
+        title: Abendessen im Speisewagen
+        detail: Inhalt folgt
+
+  - date: 2026-12-26
+    city: Salzburg
+    country: Österreich
+    station: Hauptbahnhof
+    short: SZG
+    theme: Festspiel
+    entries:
+      - time: "TBD"
+        title: Abendessen im Speisewagen
+        detail: Lasagne
+      - time: "TBD"
+        title: Maskenball
+        detail: Im Rythmus des Zuges
+
+  - date: 2026-12-27
+    city: Wien
+    country: Österreich
+    station: Westbahnhof
+    short: VIE
+    theme: Kaffeehaus
+    entries:
+      - time: "TBD"
+        title: Abendessen im Speisewagen
+        detail: Pizza
+      - time: "TBD"
+        title: Dinner
+        detail: How the turns have tabled
+
+  - date: 2026-12-28
+    city: Győr
+    country: Ungarn
+    station: Vasútállomás
+    short: GY
+    theme: Donauknie
+    entries:
+      - time: "TBD"
+        title: Abendessen im Speisewagen
+        detail: Indisches Curry
+      - time: "TBD"
+        title: Bar on ICE
+        detail: Rooftop Bar auf dem Zug (oder so war noch nie in Gstaad)
+
+  - date: 2026-12-29
+    city: Budapest
+    country: Ungarn
+    station: Keleti pályaudvar
+    short: BUD
+    theme: Thermal
+    entries:
+      - time: "TBD"
+        title: Abendessen im Speisewagen
+        detail: Inhalt folgt
+
+  - date: 2026-12-30
+    city: Belgrad
+    country: Serbien
+    station: Prokop
+    short: BEG
+    theme: Balkan
+    entries:
+      - time: "TBD"
+        title: Abendessen im Speisewagen
+        detail: Chili sin Carne
+      - time: "TBD"
+        title: Spass im freien
+        detail: Spass im Freien und gute Laune
+
+  - date: 2026-12-31
+    city: Niš
+    country: Serbien
+    station: Železnička stanica
+    short: INI
+    theme: Kreuzung
+    entries:
+      - time: "TBD"
+        title: Abendessen im Speisewagen
+        detail: Inhalt folgt
+      - time: "TBD"
+        title: Sylvestieren
+        detail: Ins neue Jahr rutschen
+
+  - date: 2027-01-01
+    city: Sofia
+    country: Bulgarien
+    station: Centralna gara
+    short: SOF
+    theme: Goldene Kuppel
+    entries:
+      - time: "TBD"
+        title: Abendessen im Speisewagen
+        detail: Inhalt folgt
+
+  - date: 2027-01-02
+    city: Edirne
+    country: Türkei
+    station: Gar
+    short: EDI
+    theme: Schwelle
+    entries:
+      - time: "TBD"
+        title: Abendessen im Speisewagen
+        detail: Inhalt folgt
+
+  - date: 2027-01-03
+    city: Istanbul
+    country: Türkei
+    station: Sirkeci
+    short: IST
+    theme: Ankunft
+    entries:
+      - time: "Bis 12 Uhr"
+        title: Wagenschrubben
+        detail: Putzen für die nächsten Gäste

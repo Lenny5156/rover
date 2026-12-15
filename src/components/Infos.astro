@@ -1,0 +1,202 @@
+---
+import { event, organizer } from '../data/config';
+
+/** Reversed base64 — not a plain mailto in the HTML source. */
+const mailToken = Buffer.from([...organizer.email].reverse().join('')).toString('base64');
+---
+
+<section class="section infos" id="infos">
+  <div class="wrap">
+    <div class="infos__ticket">
+      <div class="infos__stub">
+        <p class="infos__stub-kicker">Boarding Pass</p>
+        <p class="infos__stub-brand">{event.name}</p>
+        <p class="infos__stub-route">PAR → IST</p>
+        <div class="infos__barcode" aria-hidden="true"></div>
+      </div>
+
+      <div class="infos__body">
+        <p class="section__eyebrow">Praktisches</p>
+        <h2 class="section__title">Infos & Fahrplan</h2>
+        <p class="section__lead">
+          Alles Wichtige für die Reise — Zeitraum, Route, Organisator und Kontakt. Texte und
+          Haltestellen bearbeitest du in <code>config/event.yaml</code>.
+        </p>
+
+        <dl class="infos__list">
+          <div>
+            <dt>Zeitraum</dt>
+            <dd>{event.dates}</dd>
+          </div>
+          <div>
+            <dt>Route</dt>
+            <dd>{event.route}</dd>
+          </div>
+          <div>
+            <dt>Klasse</dt>
+            <dd>{event.class}</dd>
+          </div>
+          <div>
+            <dt>Organisator</dt>
+            <dd>{organizer.name}</dd>
+          </div>
+          <div>
+            <dt>Kontakt</dt>
+            <dd>
+              <a
+                class="infos__mail"
+                href="#kontakt"
+                data-mail={mailToken}
+                aria-label="E-Mail-Adresse anzeigen und Nachricht schreiben"
+              >E-Mail schreiben</a>
+              {organizer.phone && <span class="infos__phone">{organizer.phone}</span>}
+            </dd>
+          </div>
+          {
+            organizer.website && (
+              <div>
+                <dt>Web</dt>
+                <dd>
+                  <a href={organizer.website} rel="noreferrer" target="_blank">
+                    {organizer.website.replace(/^https?:\/\//, '')}
+                  </a>
+                </dd>
+              </div>
+            )
+          }
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .infos__ticket {
+    display: grid;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--brass) 55%, transparent);
+    box-shadow:
+      0 0 0 5px color-mix(in srgb, var(--wine) 8%, transparent),
+      0 22px 50px color-mix(in srgb, var(--navy-deep) 14%, transparent);
+    background: linear-gradient(160deg, var(--cream), var(--vellum));
+  }
+
+  .infos__stub {
+    padding: 1.5rem;
+    background:
+      radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--brass) 20%, transparent), transparent 40%),
+      linear-gradient(160deg, var(--wine), var(--wine-deep));
+    color: var(--cream);
+    position: relative;
+  }
+
+  .infos__stub::after {
+    content: "";
+    position: absolute;
+    inset: 0.55rem;
+    border: 1px dashed color-mix(in srgb, var(--brass-soft) 55%, transparent);
+    pointer-events: none;
+  }
+
+  .infos__stub-kicker {
+    font-family: var(--font-ornate);
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--brass-soft);
+  }
+
+  .infos__stub-brand {
+    margin-top: 0.7rem;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+    line-height: 0.95;
+  }
+
+  .infos__stub-route {
+    margin-top: 0.85rem;
+    font-family: var(--font-ornate);
+    letter-spacing: 0.2em;
+    color: var(--brass-soft);
+  }
+
+  .infos__barcode {
+    margin-top: 1.5rem;
+    height: 2.4rem;
+    width: min(100%, 12rem);
+    background:
+      repeating-linear-gradient(
+        90deg,
+        var(--cream) 0 2px,
+        transparent 2px 4px,
+        var(--cream) 4px 5px,
+        transparent 5px 8px,
+        var(--cream) 8px 11px,
+        transparent 11px 13px
+      );
+    opacity: 0.75;
+  }
+
+  .infos__body {
+    padding: clamp(1.4rem, 3vw, 2.4rem);
+  }
+
+  .infos__body code {
+    font-size: 0.9em;
+  }
+
+  .infos__list {
+    margin: var(--space-5) 0 0;
+    display: grid;
+    gap: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid color-mix(in srgb, var(--brass) 35%, transparent);
+  }
+
+  .infos__list div {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .infos__phone {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+
+  dt {
+    font-family: var(--font-ornate);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--wine);
+  }
+
+  dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+  }
+
+  dd a {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--brass) 60%, transparent);
+    text-underline-offset: 0.15em;
+  }
+
+  @media (min-width: 860px) {
+    .infos__ticket {
+      grid-template-columns: minmax(14rem, 0.8fr) 1.4fr;
+    }
+
+    .infos__stub {
+      border-right: 2px dashed color-mix(in srgb, var(--brass) 45%, transparent);
+    }
+
+    .infos__list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

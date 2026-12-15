@@ -1,0 +1,429 @@
+---
+import { programm } from '../data/config';
+---
+
+<section class="section program" id="programm" data-program>
+  <div class="wrap program__intro">
+    <p class="section__eyebrow">La Grande Route</p>
+    <h2 class="section__title">Fünfzehn Haltestellen</h2>
+    <p class="section__lead" data-program-lead>
+      Jeder Tag eine Station — vom Gare de l’Est bis Sirkeci.
+    </p>
+    <p class="ornament program__divider">Schönried · Strasbourg · Wien · Istanbul</p>
+  </div>
+
+  <div class="wrap">
+    <details class="past-drawer" data-past-drawer hidden>
+      <summary class="past-drawer__summary">
+        <span class="past-drawer__seal" aria-hidden="true">CIWL</span>
+        <span class="past-drawer__copy">
+          <strong data-past-drawer-label>Vergangene Haltestellen</strong>
+          <small data-past-drawer-hint>Aufklappen</small>
+        </span>
+        <span class="past-drawer__chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="past-drawer__body" data-past-slot></div>
+    </details>
+  </div>
+
+  <div class="stations" data-station-list>
+    {
+      programm.map((stop, index) => (
+        <article
+          class="station reveal"
+          id={`station-${stop.day}`}
+          data-station={index}
+          data-day={stop.day}
+          data-date={stop.date}
+          data-day-reveal={index}
+        >
+          <div class="wrap">
+            <div class="station__plaque">
+              <div class="station__ribbon">
+                <span>Tag {String(stop.day).padStart(2, '0')}</span>
+                <span aria-hidden="true">◆</span>
+                <time datetime={stop.date}>{stop.label}</time>
+                <span class="station__live">Heute</span>
+              </div>
+
+              <div class="station__grid">
+                <div class="station__stamp">
+                  <p class="station__code">{stop.short}</p>
+                  <p class="station__stamp-label">Halt</p>
+                  <div class="station__seal" aria-hidden="true">CIWL</div>
+                </div>
+
+                <div class="station__heading">
+                  <h3 class="station__city">{stop.city}</h3>
+                  <p class="station__name">{stop.station}</p>
+                  <p class="station__theme">{stop.theme}</p>
+                </div>
+
+                <div class="station__timetable">
+                  <p class="station__timetable-title">Tagesprogramm</p>
+                  <ul class="station__entries">
+                    {stop.entries.map((entry) => (
+                      <li>
+                        <time>{entry.time}</time>
+                        <div>
+                          <strong>{entry.title}</strong>
+                          {entry.detail && <span>{entry.detail}</span>}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .program__intro {
+    text-align: left;
+  }
+
+  .program__divider {
+    margin-top: var(--space-5);
+    justify-content: flex-start;
+  }
+
+  .past-drawer {
+    margin: var(--space-5) 0 0;
+    border: 1px solid color-mix(in srgb, var(--brass) 55%, transparent);
+    background:
+      radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--brass) 16%, transparent), transparent 45%),
+      linear-gradient(135deg, color-mix(in srgb, var(--cream) 94%, white), var(--vellum) 70%, #e4d2a6);
+    box-shadow:
+      0 0 0 4px color-mix(in srgb, var(--wine) 7%, transparent),
+      0 14px 28px color-mix(in srgb, var(--wine-deep) 10%, transparent),
+      inset 0 0 0 1px color-mix(in srgb, white 55%, transparent);
+    overflow: hidden;
+  }
+
+  .past-drawer[hidden] {
+    display: none !important;
+  }
+
+  .past-drawer__summary {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.9rem 1rem;
+    padding: 1rem 1.15rem;
+    cursor: pointer;
+    list-style: none;
+    color: var(--wine-deep);
+    transition: background 180ms var(--ease-out);
+  }
+
+  .past-drawer__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .past-drawer__summary::marker {
+    content: "";
+  }
+
+  .past-drawer__summary:hover {
+    background: color-mix(in srgb, var(--brass) 8%, transparent);
+  }
+
+  .past-drawer__seal {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1.5px dashed var(--brass);
+    background: color-mix(in srgb, var(--wine) 88%, black);
+    color: var(--brass-soft);
+    font-family: var(--font-ornate);
+    font-size: 0.55rem;
+    letter-spacing: 0.08em;
+  }
+
+  .past-drawer__copy {
+    display: grid;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  .past-drawer__copy strong {
+    font-family: var(--font-ornate);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .past-drawer__copy small,
+  [data-past-drawer-hint] {
+    color: var(--ink-soft);
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    letter-spacing: 0.01em;
+    text-transform: none;
+  }
+
+  .past-drawer__chevron {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-right: 2px solid var(--brass);
+    border-bottom: 2px solid var(--brass);
+    transform: rotate(45deg);
+    transition: transform 200ms var(--ease-out);
+    margin-right: 0.2rem;
+  }
+
+  .past-drawer[open] .past-drawer__chevron {
+    transform: rotate(225deg);
+    margin-top: 0.25rem;
+  }
+
+  .past-drawer__body {
+    border-top: 1px solid color-mix(in srgb, var(--brass) 35%, transparent);
+    padding-bottom: var(--space-4);
+    background: color-mix(in srgb, white 28%, transparent);
+  }
+
+  .past-drawer__body :global(.station) {
+    opacity: 0.94;
+  }
+
+  .stations {
+    margin-top: var(--space-6);
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .station.is-today .station__plaque {
+    border-color: var(--brass);
+    box-shadow:
+      0 0 0 5px color-mix(in srgb, var(--brass) 18%, transparent),
+      0 22px 48px color-mix(in srgb, var(--wine-deep) 16%, transparent),
+      inset 0 0 0 1px color-mix(in srgb, white 50%, transparent);
+  }
+
+  .station.is-today .station__live {
+    display: inline-flex;
+  }
+
+  .station__live {
+    display: none;
+    margin-left: auto;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--brass);
+    background: color-mix(in srgb, var(--wine) 90%, black);
+    color: var(--brass-soft);
+    letter-spacing: 0.14em;
+  }
+
+  .station__plaque {
+    position: relative;
+    padding: clamp(1.25rem, 2vw, 2rem);
+    background:
+      linear-gradient(145deg, color-mix(in srgb, var(--cream) 92%, white), var(--vellum) 55%, #e6d3a8);
+    border: 1px solid color-mix(in srgb, var(--brass) 55%, transparent);
+    box-shadow:
+      0 0 0 4px color-mix(in srgb, var(--wine) 8%, transparent),
+      0 18px 40px color-mix(in srgb, var(--wine-deep) 12%, transparent),
+      inset 0 0 0 1px color-mix(in srgb, white 50%, transparent);
+  }
+
+  .station__plaque::before,
+  .station__plaque::after {
+    content: "";
+    position: absolute;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2px solid var(--brass);
+  }
+
+  .station__plaque::before {
+    top: 0.55rem;
+    left: 0.55rem;
+    border-right: 0;
+    border-bottom: 0;
+  }
+
+  .station__plaque::after {
+    right: 0.55rem;
+    bottom: 0.55rem;
+    border-left: 0;
+    border-top: 0;
+  }
+
+  .station__ribbon {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem 0.9rem;
+    align-items: center;
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid color-mix(in srgb, var(--brass) 35%, transparent);
+    font-family: var(--font-ornate);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--wine);
+  }
+
+  .station__grid {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .station__stamp {
+    position: relative;
+    width: fit-content;
+    padding: 0.85rem 1rem 1rem;
+    border: 2px solid color-mix(in srgb, var(--wine) 45%, var(--brass));
+    background: color-mix(in srgb, white 35%, transparent);
+    transform: rotate(-3deg);
+  }
+
+  .station__code {
+    font-family: var(--font-ornate);
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--wine-deep);
+  }
+
+  .station__stamp-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .station__seal {
+    position: absolute;
+    right: -0.7rem;
+    bottom: -0.7rem;
+    width: 2.6rem;
+    height: 2.6rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 2px dashed var(--brass);
+    background: color-mix(in srgb, var(--wine) 90%, black);
+    color: var(--brass-soft);
+    font-family: var(--font-ornate);
+    font-size: 0.55rem;
+    letter-spacing: 0.06em;
+    transform: rotate(12deg);
+  }
+
+  .station__city {
+    font-size: clamp(2.2rem, 1.6rem + 2.2vw, 3.8rem);
+    color: var(--navy-deep);
+  }
+
+  .station__name {
+    margin-top: 0.25rem;
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+  }
+
+  .station__theme {
+    margin-top: 0.7rem;
+    display: inline-block;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid color-mix(in srgb, var(--brass) 50%, transparent);
+    font-family: var(--font-ornate);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--wine);
+    background: color-mix(in srgb, var(--brass) 10%, transparent);
+  }
+
+  .station__timetable {
+    /*
+      Lined ledger: rule period == line-height, padding/gaps are whole
+      multiples of --tt-rule. Strokes land on line-box edges so glyphs
+      sit just above each rule (including wrapped detail lines).
+    */
+    --tt-rule: 2rem;
+    padding: var(--tt-rule) 1.15rem;
+    line-height: var(--tt-rule);
+    background-color: color-mix(in srgb, white 58%, transparent);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--tt-rule) - 1px),
+      color-mix(in srgb, var(--navy) 14%, transparent) calc(var(--tt-rule) - 1px),
+      color-mix(in srgb, var(--navy) 14%, transparent) var(--tt-rule)
+    );
+    border: 1px solid color-mix(in srgb, var(--navy) 12%, transparent);
+  }
+
+  .station__timetable-title {
+    margin: 0;
+    font-family: var(--font-ornate);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--brass);
+    line-height: var(--tt-rule);
+  }
+
+  .station__entries {
+    list-style: none;
+    margin: var(--tt-rule) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--tt-rule);
+  }
+
+  .station__entries li {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    column-gap: var(--space-3);
+    align-items: start;
+    line-height: var(--tt-rule);
+  }
+
+  .station__entries time {
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-ornate);
+    font-size: 0.85rem;
+    color: var(--wine);
+    font-weight: 600;
+    line-height: var(--tt-rule);
+  }
+
+  .station__entries li > div {
+    min-width: 0;
+  }
+
+  .station__entries strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: var(--tt-rule);
+  }
+
+  .station__entries span {
+    display: block;
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    line-height: var(--tt-rule);
+  }
+
+  @media (min-width: 900px) {
+    .station__grid {
+      grid-template-columns: 8.5rem 1.1fr 1.15fr;
+      gap: var(--space-5);
+      align-items: start;
+    }
+  }
+</style>

@@ -1,0 +1,518 @@
+---
+import { display, event, programm } from '../data/config';
+import OrientExpressTrain from './OrientExpressTrain.astro';
+
+const stopCount = programm.length;
+---
+
+<nav
+  class="rail"
+  data-train-rail
+  data-timezone={display.timezone}
+  data-start={event.startDate}
+  data-end={event.endDate}
+  style={`--stops: ${stopCount}; --active: 0;`}
+  aria-label="Haltestellen der Route"
+>
+  <div class="rail__ornament rail__ornament--top" aria-hidden="true"></div>
+
+  <div class="rail__banner">
+    <span class="rail__rule" aria-hidden="true"></span>
+    <p class="rail__title">
+      <span class="rail__crest" aria-hidden="true">✦</span>
+      <span class="rail__title-text">{event.company}</span>
+      <span class="rail__crest" aria-hidden="true">✦</span>
+    </p>
+    <span class="rail__rule" aria-hidden="true"></span>
+  </div>
+
+  <div class="rail__inner">
+    <div class="rail__scroll" data-rail-scroll>
+      <div class="rail__stage">
+        <div class="rail__train" data-train>
+          <OrientExpressTrain variant="rail" />
+        </div>
+
+        <div class="rail__movable" data-rail-movable>
+          <div class="rail__ties" aria-hidden="true"></div>
+          <div class="rail__line" aria-hidden="true"></div>
+          <div class="rail__line rail__line--inner" aria-hidden="true"></div>
+          <div class="rail__progress" aria-hidden="true"></div>
+
+          <ol class="rail__weekdays" aria-hidden="true">
+            {
+              programm.map((stop) => (
+                <li class="rail__weekday" data-weekday-item data-day={stop.day} data-date={stop.date}>
+                  {stop.weekday}
+                </li>
+              ))
+            }
+          </ol>
+
+          <ol class="rail__stops">
+            {
+              programm.map((stop, index) => (
+                <li class="rail__stop">
+                  <a
+                    class="rail__btn"
+                    href={`#station-${stop.day}`}
+                    data-stop-index={index}
+                    data-stop-link
+                    data-date={stop.date}
+                    data-day={stop.day}
+                    data-weekday={stop.weekday}
+                    aria-label={`${stop.weekday}, ${stop.city}, ${stop.country}`}
+                    aria-current={index === 0 ? 'true' : 'false'}
+                  >
+                    <span class="rail__dot" aria-hidden="true" />
+                    <span class="rail__city">{stop.city}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rail__ornament rail__ornament--bottom" aria-hidden="true"></div>
+</nav>
+
+<style>
+  .rail {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    min-height: var(--rail-h);
+    height: auto;
+    display: grid;
+    grid-template-rows: auto auto auto auto;
+    background:
+      radial-gradient(ellipse at 20% 0%, color-mix(in srgb, var(--brass) 22%, transparent), transparent 45%),
+      radial-gradient(ellipse at 80% 100%, color-mix(in srgb, var(--wine) 30%, transparent), transparent 40%),
+      linear-gradient(180deg, #1a1030 0%, var(--navy-deep) 40%, #0a1220 100%);
+    color: #f7efd8;
+    border-bottom: 2px solid var(--brass);
+    overflow: hidden;
+  }
+
+  .rail__ornament {
+    height: 4px;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        var(--brass) 0 8px,
+        var(--brass-soft) 8px 10px,
+        #8a6a28 10px 14px,
+        var(--brass-soft) 14px 16px
+      );
+  }
+
+  .rail__banner {
+    display: grid;
+    grid-template-columns: minmax(1.5rem, 1fr) auto minmax(1.5rem, 1fr);
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.45rem 0.85rem 0.55rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--brass) 22%, transparent);
+  }
+
+  .rail__rule {
+    display: block;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--brass) 35%, transparent),
+      var(--brass-soft),
+      color-mix(in srgb, var(--brass) 35%, transparent),
+      transparent
+    );
+  }
+
+  .rail__title {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0.28rem 0.8rem;
+    max-width: min(48rem, 88vw);
+    border: 1px solid color-mix(in srgb, var(--brass) 50%, transparent);
+    background:
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, #2a1a3a 88%, black),
+        color-mix(in srgb, var(--navy-deep) 94%, black)
+      );
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--brass) 18%, transparent),
+      0 4px 12px color-mix(in srgb, black 35%, transparent);
+    color: #f3df9a;
+    font-family: var(--font-ornate);
+    font-size: clamp(0.78rem, 0.68rem + 0.4vw, 0.98rem);
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .rail__title-text {
+    min-width: 0;
+  }
+
+  .rail__crest {
+    flex: 0 0 auto;
+    color: var(--brass-soft);
+    font-size: 0.62rem;
+    line-height: 1;
+  }
+
+  .rail__inner {
+    min-height: 7.4rem;
+    display: grid;
+    align-items: center;
+    padding-top: 0.15rem;
+  }
+
+  .rail__scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--brass) 55%, transparent) transparent;
+  }
+
+  .rail__stage {
+    --pad: 5.5rem;
+    --track: calc(100% - (2 * var(--pad)));
+    --stop-x: calc(var(--pad) + var(--track) * (var(--active) / max(var(--stops) - 1, 1)));
+    position: relative;
+    min-width: max(100%, calc(var(--stops) * 5rem));
+    height: 6.6rem;
+    margin-inline: auto;
+    width: min(1280px, 100%);
+  }
+
+  .rail__movable {
+    position: absolute;
+    inset: 0;
+  }
+
+  .rail__ties {
+    position: absolute;
+    left: var(--pad);
+    right: var(--pad);
+    top: 3.55rem;
+    height: 10px;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        transparent 0 10px,
+        color-mix(in srgb, #5c4030 70%, black) 10px 18px,
+        transparent 18px 28px
+      );
+    opacity: 0.55;
+  }
+
+  .rail__line {
+    position: absolute;
+    top: 3.45rem;
+    left: var(--pad);
+    width: var(--track);
+    height: 3px;
+    background: linear-gradient(90deg, #7a8798, #c5ced8, #7a8798);
+    border-radius: 1px;
+  }
+
+  .rail__line--inner {
+    top: 3.75rem;
+    height: 2px;
+    opacity: 0.7;
+  }
+
+  .rail__progress {
+    position: absolute;
+    top: 3.45rem;
+    left: var(--pad);
+    width: calc(var(--track) * (var(--active) / max(var(--stops) - 1, 1)));
+    height: 3px;
+    background: linear-gradient(90deg, #8a6a28, var(--brass-soft), #f0d78a);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--brass) 55%, transparent);
+    transition: width 900ms var(--train-ease);
+  }
+
+  /* Desktop-Default: Zug fährt zur aktiven Haltestelle */
+  .rail__train {
+    position: absolute;
+    top: 1.05rem;
+    left: var(--stop-x);
+    width: min(240px, 46vw);
+    transform: translateX(-72%);
+    transition: left 900ms var(--train-ease);
+    z-index: 3;
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+    pointer-events: none;
+  }
+
+  .rail__weekdays {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    left: var(--pad);
+    right: var(--pad);
+    top: 0.05rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    z-index: 2;
+  }
+
+  .rail__weekday {
+    width: 4.2rem;
+    margin: 0;
+    color: color-mix(in srgb, #f7efd8 58%, transparent);
+    font-family: var(--font-ornate);
+    font-size: 0.52rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.15;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rail__weekday.is-past {
+    opacity: 0.55;
+  }
+
+  .rail__weekday.is-today {
+    color: var(--brass-soft);
+  }
+
+  .rail__btn[aria-current='true'] .rail__city {
+    color: var(--brass-soft);
+  }
+
+  .rail__weekday[hidden] {
+    display: none !important;
+  }
+
+  .rail__stops {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    left: var(--pad);
+    right: var(--pad);
+    bottom: 0.05rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+  }
+
+  .rail__stop[hidden] {
+    display: none !important;
+  }
+
+  .rail__btn {
+    display: grid;
+    justify-items: center;
+    gap: 0.15rem;
+    width: 4.2rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: color-mix(in srgb, #f7efd8 55%, transparent);
+    text-decoration: none;
+    cursor: pointer;
+    font: inherit;
+  }
+
+  .rail__btn.is-past {
+    opacity: 0.55;
+  }
+
+  .rail__btn.is-today {
+    color: var(--brass-soft);
+  }
+
+  .rail__dot {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: #1a1030;
+    border: 2px solid color-mix(in srgb, var(--brass) 65%, white);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--navy-deep) 80%, transparent);
+    transition:
+      background 200ms var(--ease-out),
+      border-color 200ms var(--ease-out),
+      transform 200ms var(--ease-out),
+      box-shadow 200ms var(--ease-out);
+  }
+
+  .rail__city {
+    display: block;
+    max-width: 4.8rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--font-ornate);
+    font-size: 0.55rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+
+  .rail__btn[aria-current='true'] {
+    color: var(--brass-soft);
+  }
+
+  .rail__btn[aria-current='true'] .rail__dot {
+    background: var(--brass);
+    border-color: #f0d78a;
+    transform: scale(1.25);
+    box-shadow:
+      0 0 0 2px #1a1030,
+      0 0 14px color-mix(in srgb, var(--brass) 70%, transparent);
+  }
+
+  .rail__btn:hover,
+  .rail__btn:focus-visible {
+    color: #f7efd8;
+    outline: none;
+  }
+
+  /* Mobile: Zug bleibt per sticky in der Mitte, Haltestellen scrollen */
+  @media (max-width: 899px) {
+    .rail__banner {
+      padding-top: 0.1rem;
+    }
+
+    .rail__banner {
+      gap: 0.4rem;
+      padding-inline: 0.55rem;
+    }
+
+    .rail__title {
+      gap: 0.35rem;
+      padding: 0.28rem 0.55rem;
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
+    }
+
+    .rail__crest {
+      font-size: 0.5rem;
+    }
+
+    .rail__stage {
+      --pad: 1.5rem;
+      --stop-pitch: 7.25rem;
+      display: flow-root;
+      width: max(100%, calc(var(--stops) * var(--stop-pitch) + 16rem));
+      min-width: max(100%, calc(var(--stops) * var(--stop-pitch) + 16rem));
+      height: 7.35rem;
+      padding-inline: 36vw;
+      box-sizing: border-box;
+    }
+
+    .rail__train {
+      position: sticky;
+      left: calc(50% - min(105px, 29vw));
+      top: 1.55rem;
+      width: min(200px, 56vw);
+      transform: none;
+      transition: none;
+      float: left;
+      height: 0;
+      overflow: visible;
+      z-index: 4;
+    }
+
+    .rail__weekdays {
+      top: 0.15rem;
+      justify-content: flex-start;
+      gap: 2.4rem;
+    }
+
+    .rail__stops {
+      justify-content: flex-start;
+      gap: 2.4rem;
+      bottom: 0.15rem;
+    }
+
+    .rail__ties {
+      top: 4.05rem;
+    }
+
+    .rail__line {
+      top: 3.95rem;
+    }
+
+    .rail__line--inner {
+      top: 4.25rem;
+    }
+
+    .rail__progress {
+      top: 3.95rem;
+    }
+
+    .rail__weekday {
+      flex: 0 0 5.2rem;
+      width: 5.2rem;
+      font-size: 0.5rem;
+      line-height: 1.05;
+    }
+
+    .rail__btn {
+      width: 5.2rem;
+    }
+
+    .rail__city {
+      max-width: 5.2rem;
+      font-size: 0.58rem;
+    }
+
+    .rail__movable {
+      position: relative;
+      inset: auto;
+      clear: both;
+      height: 7.35rem;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .rail__stage {
+      height: 7.1rem;
+    }
+
+    .rail__train {
+      width: 280px;
+    }
+
+    .rail__city {
+      max-width: 5.4rem;
+      font-size: 0.58rem;
+    }
+
+    .rail__title {
+      font-size: 0.92rem;
+      letter-spacing: 0.18em;
+      padding: 0.32rem 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rail__train,
+    .rail__progress {
+      transition: none;
+    }
+  }
+</style>
