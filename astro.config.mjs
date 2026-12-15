@@ -1,9 +1,10 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// GitHub Pages project site: https://lenny5156.github.io/rover/
+// Custom domain: https://rover.kuonolf.ch/
+// (While a Pages custom domain is set, github.io/rover redirects there.)
 export default defineConfig({
-  site: 'https://lenny5156.github.io',
-  base: '/rover',
+  site: 'https://rover.kuonolf.ch',
+  base: '/',
   trailingSlash: 'always',
 });

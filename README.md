@@ -14,7 +14,7 @@ Präsentationsseite für ein zweiwöchiges Orient-Express-Event. Lokal läuft al
 docker compose up -d --build dev
 ```
 
-Danach: [http://localhost:4321/rover/](http://localhost:4321/rover/)
+Danach: [http://localhost:4321/](http://localhost:4321/)
 
 Der Dev-Container lädt Source-Änderungen per Hot Reload nach. Bei Dependency-/Dockerfile-Änderungen neu bauen mit dem gleichen Befehl. Optional gibt es auch `.devcontainer/` für Cursor/VS Code.
 
@@ -56,7 +56,9 @@ Die Seite hat drei Zustände (im Browser anhand Datum + Zeitzone):
 
 ## GitHub Pages
 
-1. Repo-Settings → **Pages** → Source: **GitHub Actions** (nicht „Deploy from a branch“)
-2. Unter **Custom domain** kein Eintrag setzen (sonst leitet GitHub `github.io/rover` um und bricht den `/rover`-Pfad)
+1. Repo-Settings → **Pages** → Source: **GitHub Actions**
+2. Custom domain: `rover.kuonolf.ch` (DNS CNAME → `lenny5156.github.io`)
 3. Push auf `main` startet `.github/workflows/deploy.yml`
-4. Seite: [https://lenny5156.github.io/rover/](https://lenny5156.github.io/rover/)
+4. Live: [https://rover.kuonolf.ch/](https://rover.kuonolf.ch/)
+
+Hinweis: Solange die Custom Domain gesetzt ist, leitet GitHub `https://lenny5156.github.io/rover/` dorthin um. Die Seite liegt dann auf der Domain-Root (`/`), nicht unter `/rover/`.
